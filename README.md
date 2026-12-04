@@ -2,6 +2,8 @@
 
 面向没有机器学习基础、具备初中及以上阅读能力的读者，用约 10–15 分钟走过数据准备、预测、参数更新、连续训练与模型比较。主线运行一个浏览器本地的微型字符语言模型，无需 API 密钥或远程推理服务。
 
+在线访问：<https://yidanzhu35-a11y.github.io/whatsAI/>
+
 项目希望让好奇的读者看到“训练”具体在做什么。它是持续修订中的学习型原型，使用小模型解释部分训练机制，不复现完整的大语言模型系统。制作动机、设计取舍和迭代经验见 [项目说明](./项目说明.md)。
 
 ## 体验内容
@@ -41,10 +43,13 @@ npm run dev
 ```bash
 npm test
 npm run build
+npm run build:pages
 npm run preview
 ```
 
 静态站点产物在 `dist/client/`。构建也会生成用于 Sites 部署的 `dist/server/index.js` 和 `dist/.openai/hosting.json`。
+
+`npm run build:pages` 生成 GitHub Pages 版本，产物在 `dist/pages/`：资源路径带 `/whatsAI/` 前缀，并附带 `.nojekyll` 与 `404.html`。推送到 `main` 后由 `.github/workflows/deploy-pages.yml` 自动构建并发布。
 
 构建完成后，运行 `node scripts/export-standalone.mjs`，可在仓库上一级生成 `model-training-tour.html`。该文件内置脚本、样式与教学数据，模型计算在访问者浏览器中完成。
 
